@@ -86,7 +86,7 @@ void before()
     }
 }
 
-bool metric = true;
+//bool metric = true;
 
 void presentation()
 {
@@ -94,7 +94,7 @@ void presentation()
 
     present(CHILD_ID_TEMP, S_TEMP, sketchInfo.c_str());
     present(CHILD_ID_HUM, S_HUM, sketchInfo.c_str());
-    metric = getControllerConfig().isMetric;
+    //metric = getControllerConfig().isMetric;
 }
 
 dht12 dht;
@@ -286,10 +286,10 @@ void loop()
         if (!isnan(temperature) && (temperature != -127))
         {
             ligne1 = String(temperature, 1) + "'C";//"\260C";
-            if (!metric)
-            {
-                temperature = dsTemp.toFahrenheit(temperature);
-            }
+//            if (!metric)
+//            {
+//                temperature = dsTemp.toFahrenheit(temperature);
+//            }
             if (startup)
             {
                 send(temperatureMsg.set(temperature, 1));
